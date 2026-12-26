@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Em Voz Alta</title>
+<meta name="theme-color" content="#ffe04a">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Em Voz Alta">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="estante" class="tela" hidden>
+  <section id="atual">
+    <header><span></span><button id="conf" aria-label="Ajustes"><svg><use href="#i-ajustes"/></svg></button></header>
+    <button id="capa" aria-label="Abrir o livro"><img alt=""></button>
+    <div class="dados"><h1 id="titulo"></h1><p id="onde"></p></div>
+    <button class="cheio" id="continuar"></button>
+  </section>
+  <section id="outros"><h2>Outros livros</h2><ul id="livros"></ul></section>
+  <button id="novo"><svg><use href="#i-mais"/></svg><span role="status">Adicionar PDF</span></button>
+</main>
+
+<main id="leitor" class="tela" hidden>
+  <header><button id="volta" aria-label="Voltar para os livros"><svg><use href="#i-volta"/></svg></button>
+    <button id="cap"><span></span><svg><use href="#i-baixo"/></svg></button>
+    <button id="aa" aria-label="Letra, tema e voz">Aa</button></header>
+  <article id="texto" lang="pt-BR"></article>
+  <button id="achar" hidden>Voltar para a leitura</button>
+  <footer>
+    <div id="trilho"><i></i></div>
+    <p id="resta" role="status"></p>
+    <nav><button id="vel" aria-label="Velocidade"></button>
+      <button id="ant" aria-label="Frase anterior"><svg><use href="#i-ant"/></svg></button>
+      <button id="toca" aria-label="Ouvir"><svg><use href="#i-toca"/></svg></button>
+      <button id="prox" aria-label="Próxima frase"><svg><use href="#i-prox"/></svg></button>
+      <button id="dormir" aria-label="Desligar sozinho"><svg><use href="#i-lua"/></svg><span></span></button></nav>
+  </footer>
+</main>
+
+<div id="veu" hidden></div>
+<section id="folha" role="dialog" aria-modal="true" aria-labelledby="ftitulo" hidden><h2 id="ftitulo"></h2><div id="fcorpo"></div></section>
+<p id="recado" role="alert" hidden></p>
+
+<svg hidden>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M3 7h11m5 0h2M3 17h3m5 0h10"/><circle cx="16.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></symbol>
+  <symbol id="i-toca" viewBox="0 0 24 24"><path class="p" d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path class="p" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><path d="M5 5v14"/><path class="p" d="M19 5v14L8 12z"/></symbol>
+  <symbol id="i-prox" viewBox="0 0 24 24"><path d="M19 5v14"/><path class="p" d="M5 5v14l11-7z"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+</svg>
+<button id="voz" role="status" hidden></button>
+<script src="extrair.js"></script>
+<script src="nativo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
