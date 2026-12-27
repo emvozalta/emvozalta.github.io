@@ -1,5 +1,5 @@
-Em Voz Alta: uso pessoal, não comercial.
-Voz "Narrador": treinada com fala sintética do OmniVoice (CC BY-NC 4.0) sobre o modelo Piper "faber" (CC0), com o Piper. A voz foi modificada em relação aos originais.
+Em Voz Alta
+Voz: criada para este site com o VoxCPM2 (Apache-2.0, https://github.com/OpenBMB/VoxCPM) e o Chatterbox Multilingual (MIT, Resemble AI, https://github.com/resemble-ai/chatterbox), treinada com o Piper sobre a voz "faber" (CC0). Frases de treino: Common Voice (CC0).
 espeak-ng: GPL-3.0-or-later (https://github.com/espeak-ng/espeak-ng), via phonemizer.js 1.2.1 (Apache-2.0, https://github.com/xenova/phonemizer.js), com os dados do português acrescentados.
 onnxruntime-web 1.31.1: MIT, Microsoft (https://github.com/microsoft/onnxruntime).
 pdf.js: Apache-2.0, Mozilla (https://github.com/mozilla/pdf.js).

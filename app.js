@@ -82,7 +82,7 @@ function verAjustes(){const corpo=[el('h3','','Tamanho da letra'),grade('cinco',
   if(tela==='leitor'){const s=el('button','solto','Tirar este livro daqui');s.onclick=()=>{if(confirm('Tirar este livro da estante? O PDF original continua onde está.')){const i=id;L=null;id=null;N.apagarLivro(i);livros=livros.filter(l=>l.id!==i);estante()}};corpo.push(s)}
   if(E.ritmo)corpo.push(el('p','nota',`Neste aparelho, 1 minuto de trabalho prepara ${String(E.ritmo).replace('.',',')} min de fala.`));
   corpo.push(el('p','nota','No iPhone, toque em Compartilhar e em "Adicionar à Tela de Início". Sem isso, o Safari pode apagar os livros depois de alguns dias sem uso.'));
-  corpo.push(el('p','nota','Voz criada com o OmniVoice (CC BY-NC 4.0) e o Piper. Uso não comercial.'));
+  corpo.push(el('p','nota','Voz criada para este site com o VoxCPM2, o Chatterbox e o Piper.'));
   folha('ajustes','Ajustes',...corpo)}
 $('aa').onclick=$('conf').onclick=verAjustes;
 $('vel').onclick=()=>folha('vel','Velocidade',grade('',[.8,.9,1,1.1,1.2,1.35,1.5,1.75].map(v=>[v,num(v)]),E.vel,v=>{N.velocidade(v);fechar()}));

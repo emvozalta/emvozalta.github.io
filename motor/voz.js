@@ -27,6 +27,6 @@ async function dizer(t){const n=(t.match(/[\p{L}\p{N}]/gu)||[]).length;let melho
   return melhor}
 async function cru(t){const ps=[];
   for(const f of fonemas(esp,t)){const l=[1n,0n];for(const c of f){const i=ids.get(c);if(i!==undefined)l.push(i,0n)}l.push(2n);if(l.length<6)continue;
-    const e={input:new ort.Tensor('int64',BigInt64Array.from(l),[1,l.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(l.length)),[1]),scales:new ort.Tensor('float32',Float32Array.of(.5,1,.333),[3])};
+    const e={input:new ort.Tensor('int64',BigInt64Array.from(l),[1,l.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(l.length)),[1]),scales:new ort.Tensor('float32',Float32Array.of(.3,1,.2),[3])};
     const r=await sessao.run(e),o=r[sessao.outputNames[0]];ps.push(o.data.slice());o.dispose?.()}
   if(ps.length===1)return ps[0];const r=new Float32Array(ps.reduce((a,p)=>a+p.length,0));let k=0;for(const p of ps){r.set(p,k);k+=p.length}return r}

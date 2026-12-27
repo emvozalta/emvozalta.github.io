@@ -2,12 +2,13 @@
 // Faz no navegador o que a parte nativa faz no app: guarda os livros, prepara a voz adiante e toca.
 (()=>{
 const TAXA=22050,ADIANTE=25*60,BLOCO=150; // segundos: folga preparada e tamanho de cada pedaço tocado
-const VOZ='voz-1',ARQ='livros-1',avisar=m=>window.receber?.(m),recado=t=>avisar({tipo:'recado',t});
+const VOZ='voz-2',ARQ='livros-1',avisar=m=>window.receber?.(m),recado=t=>avisar({tipo:'recado',t});
 const pega=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const mem=new Map();let livros=[],L=null,id='',trecho=0,frase=0,tocando=false,esperando=false,vel=+pega('vel',1),ficha=0;
 let dormirEm=0,dormirNoTrecho=-1,ritmo=0,falha='';
 
 // ---------- arquivos do aparelho
+caches.delete('voz-1').catch(()=>{}); // a voz antiga não serve mais e ocupa 80 MB
 const caixa=caches.open(ARQ).catch(()=>null),end=n=>new URL('guardado/'+n,location.href).href;
 async function por(n,v){mem.set(n,v);const c=await caixa;if(c)await c.put(end(n),new Response(v))}
 async function tirar(n){if(mem.has(n))return mem.get(n);const r=await(await caixa)?.match(end(n));return r?r.text():null}
@@ -27,7 +28,7 @@ function voz(){return abrindo??=(async()=>{falha='';let ult=0;avisar({tipo:'voz'
   await Promise.all(nomes.map(async n=>{dados[n]=new Uint8Array(await baixar('motor/esp/'+n))}));
   const tokens=new TextDecoder().decode(await baixar('motor/tokens.txt')),modelo=new Uint8Array(63516185);
   let foi=0;const andou=n=>{foi+=n;const p=Math.min(.99,foi/modelo.length);if(p-ult>.01){ult=p;avisar({tipo:'voz',pct:p})}};
-  await Promise.all([16000000, 16000000, 16000000, 15516185].map(async(t,i)=>modelo.set(new Uint8Array(await baixar(`motor/narrador.${i}.bin`,andou,t)),i*16000000))); // em partes: se a rede cair, o que já veio fica guardado
+  await Promise.all([16000000, 16000000, 16000000, 15516185].map(async(t,i)=>modelo.set(new Uint8Array(await baixar(`motor/voz2.${i}.bin`,andou,t)),i*16000000))); // em partes: se a rede cair, o que já veio fica guardado
   avisar({tipo:'voz',pct:1});worker=new Worker('motor/voz.js',{type:'module'});
   await new Promise((ok,nao)=>{worker.onmessage=e=>{const m=e.data;if(m.tipo==='pronta'){vozPronta=true;ok()}else if(m.tipo==='falhou')nao(Error(m.t));else chegou(m)};worker.onerror=e=>{e.preventDefault?.();quebrou(e.message);nao(Error(e.message))};
     worker.postMessage({tipo:'abrir',modelo,dados,tokens},[modelo.buffer,...Object.values(dados).map(d=>d.buffer)])});
